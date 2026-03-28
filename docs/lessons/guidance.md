@@ -1,0 +1,8 @@
+# Guidance for Future Agents
+
+- **Start with a clear UI contract.** The prototype must match the vision doc: one-screen layout, riff title + staff, and obvious interactions (drag dots, add chords, copy/share). Keep Tailwind- or CSS-driven styling consistent with the neon/space aesthetic rather than injecting inline overrides.
+- **Break interactions into atomic handlers.** Each active element (string circle and fret text) should have its own pointer handlers so the user can drag a single note without affecting the rest of the chord. Avoid chord-wide drag state unless there is an explicit call for it.
+- **Verify user paths with tests.** The existing Vitest suite already covers chord addition, dragging, and courier text formatting—run `npx vitest run` after changes and keep the watch mode idle before finishing. Update tests only when interaction targets change (e.g., replacing staff clicks with buttons) and keep them descriptive.
+- **Communicate affordances clearly.** Explain how the UI behaves near the relevant controls (the chord panel hint, add-chord instructions, etc.) so users understand where to drag, where to add chords, and how to cycle frets.
+- **Iterate on layout carefully.** When motion or rhythm indicators change—such as switching from per-beat lines to per-measure blocks—update both the JSX structure and the CSS/media queries together to avoid temporary misalignments.
+- **Preserve instructions.** Tailor changes to the `copilot-instructions.md` (React + TypeScript + Firebase) expectations: functional components, hooks, named exports, and shared services. No new dependencies without asking.
